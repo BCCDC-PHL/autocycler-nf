@@ -1,8 +1,7 @@
 #!/usr/bin/env nextflow
 
 import java.time.LocalDateTime
-
-nextflow.enable.dsl = 2
+nextflow.enable.dsl=2
 
 include { hash_files }                      from '../modules/hash_files.nf'
 include { fastplong }                       from '../modules/fastplong.nf'
@@ -101,17 +100,6 @@ workflow AUTOCYCLER{
 
     bandage(ch_reoriented_assembly_graph)
 
-    if (params.prokka) {
-	// prokka(ch_assembly)
-    }
-
-    if (params.bakta) {
-	// bakta(ch_assembly)
-    }
-
-    
-
-
     //
     // Provenance collection processes
     // The basic idea is to build up a channel with the following structure:
@@ -123,14 +111,6 @@ workflow AUTOCYCLER{
     
 
     ch_provenance = ch_provenance.join(fastplong.out.provenance).map{ it -> [it[0], it[1] << it[2]] }
-
-    if (params.prokka) {
-	// ch_provenance = ch_provenance.join(prokka.out.provenance).map{ it -> [it[0], it[1] << it[2]] }
-    }
-
-    if (params.bakta) {
-	// ch_provenance = ch_provenance.join(bakta.out.provenance).map{ it -> [it[0], it[1] << it[2]] }
-    }
 
     collect_provenance(ch_provenance)
 }

@@ -13,7 +13,7 @@
                 "errorMessage": "Sample name must be provided and cannot contain spaces",
                 "meta": ["id"]
             },
-            "fastq": {
+            "fastq_long": {
                 "type": "string",
                 "format": "file-path",
                 "exists": true,
@@ -21,6 +21,6 @@
                 "errorMessage": "FASTQ file for sample must be provided, cannot contain spaces and must have extension '.fastq.gz' or '.fastq'"
             }
         },
-        "required": ["sample", "fastq"]
+        "required": ["sample", "fastq_long"]
     }
 }
